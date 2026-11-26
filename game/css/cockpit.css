@@ -12,6 +12,55 @@ html, body {
   background: #191008;
   font-family: "Avenir Next", "Segoe UI", Verdana, sans-serif;
   color: #f3e6cf;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* Touch controls: shown only on coarse-pointer (touch) devices. They sit
+   above the cockpit panel so a phone pilot can actually fly. */
+#touch-controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 21.5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.tc-cluster { display: flex; gap: 10px; align-items: flex-end; }
+.tc-col { display: flex; flex-direction: column; gap: 10px; }
+
+.tc-btn {
+  pointer-events: auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 179, 92, 0.65);
+  background: rgba(30, 16, 6, 0.55);
+  color: #ffe9bd;
+  font-size: 20px;
+  font-weight: 700;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tc-btn:active { background: rgba(255, 179, 92, 0.55); }
+.tc-wide { width: auto; border-radius: 29px; padding: 0 18px; font-size: 15px; letter-spacing: 0.06em; }
+.tc-small { width: 52px; height: 52px; font-size: 13px; }
+
+@media (max-width: 560px) {
+  .tc-btn { width: 50px; height: 50px; font-size: 17px; }
+  .tc-small { width: 46px; height: 46px; font-size: 11px; }
+  .tc-wide { padding: 0 12px; font-size: 13px; }
+  .tc-cluster { gap: 7px; }
+  .tc-col { gap: 7px; }
 }
 
 #game-canvas {

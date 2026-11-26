@@ -269,7 +269,9 @@ export function drawCockpit(ctx, width, height, plane, time) {
   const readouts = flightReadouts(plane);
   const r = Math.min(panelH * 0.335, width * 0.052);
   const cy = top + panelH * 0.52;
-  const cx0 = width / 2;
+  // On narrow (phone) screens the throttle quadrant owns the right edge,
+  // so the gauge cluster centres in the space left of it.
+  const cx0 = width < 760 ? (width - 118) / 2 : width / 2;
   const gap = r * 2.5;
   drawSpeedGauge(ctx, cx0 - gap * 1.5, cy, r, readouts.speedKnots);
   drawHorizonGauge(ctx, cx0 - gap * 0.5, cy, r, plane);
@@ -310,9 +312,10 @@ export function drawHud(ctx, width, height, plane, hud, time) {
   ctx.save();
   ctx.textAlign = 'center';
 
-  // Compass tape across the top centre.
+  // Compass tape across the top centre (drops below the side boxes on a
+  // narrow phone screen, where all three would collide).
   const tapeW = Math.min(340, width * 0.4);
-  const tx = width / 2 - tapeW / 2, ty = 12;
+  const tx = width / 2 - tapeW / 2, ty = width < 560 ? 68 : 12;
   ctx.fillStyle = 'rgba(23,14,6,0.66)';
   ctx.beginPath(); ctx.roundRect(tx, ty, tapeW, 30, 6); ctx.fill();
   ctx.save();

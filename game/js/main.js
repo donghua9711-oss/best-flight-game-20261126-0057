@@ -93,7 +93,13 @@ function showOnly(el) {
   if (el) el.classList.remove('hidden');
 }
 
+function setActionVisible(v) {
+  const b = document.getElementById('btn-action');
+  if (b) b.style.visibility = v ? 'visible' : 'hidden';
+}
+
 function openBriefing() {
+  setActionVisible(true);
   const s = SORTIES[sortieIndex];
   els.briefingTitle.textContent = s.title;
   els.briefingText.textContent = s.briefing;
@@ -107,6 +113,7 @@ function startSortie() {
   plane.damage = 0;
   plane.offField = false;
   sortie = createSortie(sortieIndex, plane, events);
+  setActionVisible(false);
   endTimer = -1;
   crashPlayed = false;
   paused = false;
@@ -116,6 +123,7 @@ function startSortie() {
 }
 
 function openDebrief() {
+  setActionVisible(true);
   const result = sortie.result;
   campaign[sortieIndex] = result.score;
   els.debriefKicker.textContent = 'Sortie debrief';
@@ -132,6 +140,7 @@ function openDebrief() {
 }
 
 function openCampaignEnd() {
+  setActionVisible(true);
   const total = campaign.reduce((a, b) => a + (b ?? 0), 0);
   const max = SORTIE_MAX.reduce((a, b) => a + b, 0);
   els.debriefKicker.textContent = 'End of the flying day';
@@ -144,14 +153,29 @@ function openCampaignEnd() {
   screen = 'campaignEnd';
 }
 
+// One advance action for the menu screens, shared by the Enter key, a tap
+// on the panel itself and the touch ENTER button.
+function advanceScreen() {
+  if (screen === 'title') { sortieIndex = 0; campaign = []; openBriefing(); }
+  else if (screen === 'briefing') startSortie();
+  else if (screen === 'debrief') {
+    if (sortieIndex < 2) { sortieIndex++; openBriefing(); }
+    else openCampaignEnd();
+  } else if (screen === 'campaignEnd') {
+    campaign = []; sortieIndex = 0;
+    placeAircraft(plane, SPAWNS.ringRun);
+    showOnly(els.title);
+    screen = 'title';
+  }
+}
+
 window.addEventListener('keydown', (e) => {
   initAudio();
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   keys.add(e.code);
   if (e.code === 'KeyM') events.toast(toggleMute() ? 'SOUND OFF' : 'SOUND ON', 800);
-  if (screen === 'title' && e.code === 'Enter') { sortieIndex = 0; campaign = []; openBriefing(); }
-  else if (screen === 'briefing' && e.code === 'Enter') startSortie();
+  if (e.code === 'Enter') advanceScreen();
   else if (screen === 'flying') {
     if (e.code === 'Space') sortie?.onDrop();
     if (e.code === 'KeyP') {
@@ -159,18 +183,51 @@ window.addEventListener('keydown', (e) => {
       els.pause.classList.toggle('hidden', !paused);
     }
     if (e.code === 'KeyR') startSortie();
-  } else if (screen === 'debrief' && e.code === 'Enter') {
-    if (sortieIndex < 2) { sortieIndex++; openBriefing(); }
-    else openCampaignEnd();
-  } else if (screen === 'campaignEnd' && e.code === 'Enter') {
-    campaign = []; sortieIndex = 0;
-    placeAircraft(plane, SPAWNS.ringRun);
-    showOnly(els.title);
-    screen = 'title';
   }
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
 window.addEventListener('pointerdown', initAudio);
+
+// --- touch controls -------------------------------------------------------------
+// On a phone there is no keyboard, so the title's "press ENTER" is a dead
+// end and a long press just selects text. These buttons feed the same key
+// set the keyboard uses, and the menu panels advance on a tap.
+function bindHold(id, code) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const on = (e) => { e.preventDefault(); initAudio(); keys.add(code); };
+  const off = (e) => { e.preventDefault(); keys.delete(code); };
+  el.addEventListener('pointerdown', on);
+  el.addEventListener('pointerup', off);
+  el.addEventListener('pointercancel', off);
+  el.addEventListener('pointerleave', off);
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+bindHold('btn-bank-left', 'ArrowLeft');
+bindHold('btn-bank-right', 'ArrowRight');
+bindHold('btn-pitch-up', 'ArrowUp');
+bindHold('btn-pitch-down', 'ArrowDown');
+bindHold('btn-thr-up', 'KeyW');
+bindHold('btn-thr-dn', 'KeyS');
+document.getElementById('btn-drop')?.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); initAudio();
+  if (screen === 'flying') sortie?.onDrop();
+});
+document.getElementById('btn-action')?.addEventListener('pointerdown', (e) => {
+  e.preventDefault(); initAudio(); advanceScreen();
+});
+for (const panel of [els.title, els.briefing, els.debrief]) {
+  panel.addEventListener('pointerdown', () => { initAudio(); advanceScreen(); });
+}
+if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) {
+  document.getElementById('touch-controls')?.classList.remove('hidden');
+  const startPrompt = document.getElementById('start-prompt');
+  if (startPrompt) startPrompt.innerHTML = 'Tap <b>ENTER</b> (or tap here) to brief the first sortie';
+  const briefingPrompt = document.getElementById('briefing-prompt');
+  if (briefingPrompt) briefingPrompt.innerHTML = 'Tap <b>ENTER</b> to start the engine';
+  const controlsLine = document.getElementById('controls-line');
+  if (controlsLine) controlsLine.textContent = '◀ ▶ bank · ▲ ▼ pitch · THR throttle · DROP drops the crate';
+}
 
 // --- staged scenes for the screenshots (?shot=cover|approach|drop|debrief) -------
 const shotParam = new URLSearchParams(location.search).get('shot');
