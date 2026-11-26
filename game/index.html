@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKYHAUL — Canyon Courier</title>
+<link rel="stylesheet" href="css/cockpit.css">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="vignette"></div>
+
+<section id="title-screen" class="panel-screen">
+  <p id="title-kicker">Canyon Courier Service · Est. 1962</p>
+  <h1 id="game-title">SKYHAUL</h1>
+  <p id="title-tagline">Three sorties over Red Mesa Canyon: thread the rings, drop the
+  supplies, and bring her home to the strip. Fuel is short, the walls are close,
+  and the weather is somebody else's problem.</p>
+  <div id="sortie-list">
+    <div class="sortie-card"><span class="sortie-no">01</span><div>
+      <h2>Ring Run</h2><p>Eight glowing rings down the canyon, against the clock.</p></div></div>
+    <div class="sortie-card"><span class="sortie-no">02</span><div>
+      <h2>Canyon Drop</h2><p>One crate, one mesa camp, one chance to drop it true.</p></div></div>
+    <div class="sortie-card"><span class="sortie-no">03</span><div>
+      <h2>Final Approach</h2><p>Slow, aligned and gentle: land on the home strip.</p></div></div>
+  </div>
+  <p id="start-prompt">Press <b>ENTER</b> to brief the first sortie</p>
+  <p id="controls-line">W/S throttle · Arrow keys pitch &amp; bank · SPACE drop cargo ·
+  P pause · M mute · R restart</p>
+</section>
+
+<section id="briefing-screen" class="panel-screen hidden">
+  <p id="briefing-kicker">Sortie briefing</p>
+  <h2 id="briefing-title">Ring Run</h2>
+  <p id="briefing-text"></p>
+  <ul id="briefing-goals"></ul>
+  <p id="briefing-prompt">Press <b>ENTER</b> to start the engine</p>
+</section>
+
+<section id="debrief-screen" class="panel-screen hidden">
+  <p id="debrief-kicker">Sortie debrief</p>
+  <h2 id="debrief-title">Sortie complete</h2>
+  <ul id="debrief-lines"></ul>
+  <p id="debrief-score"></p>
+  <p id="debrief-prompt">Press <b>ENTER</b> for the next sortie</p>
+</section>
+
+<div id="pause-note" class="hidden">PAUSED — press P to fly on</div>
+<div id="toast" class="hidden"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

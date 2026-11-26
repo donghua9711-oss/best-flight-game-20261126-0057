@@ -1,0 +1,161 @@
+/* SKYHAUL — Canyon Courier: page chrome. The world, the plane and the
+   instruments are drawn on the canvas; this sheet styles the full-screen
+   canvas, the soft vignette and the menu panels (title, briefing, debrief). */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #191008;
+  font-family: "Avenir Next", "Segoe UI", Verdana, sans-serif;
+  color: #f3e6cf;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(20, 8, 2, 0.38) 100%);
+}
+
+.hidden { display: none !important; }
+
+.panel-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(24, 12, 4, 0.25) 0%, rgba(24, 12, 4, 0.66) 78%);
+}
+
+#title-kicker, #briefing-kicker, #debrief-kicker {
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #ffb35c;
+  margin: 0 0 6px;
+}
+
+#game-title {
+  font-size: clamp(56px, 11vw, 118px);
+  line-height: 0.95;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffe9bd;
+  text-shadow: 0 4px 0 #a33f14, 0 10px 34px rgba(0, 0, 0, 0.55);
+}
+
+#title-tagline {
+  max-width: 620px;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.5;
+  color: #f7ead2;
+  margin: 14px 0 20px;
+}
+
+#sortie-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.sortie-card {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  text-align: left;
+  width: 218px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 179, 92, 0.45);
+  border-radius: 10px;
+  background: rgba(38, 20, 8, 0.72);
+}
+
+.sortie-card .sortie-no {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffb35c;
+}
+
+.sortie-card h2 { margin: 2px 0 4px; font-size: 16px; color: #ffe9bd; }
+.sortie-card p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #e8d3ac; }
+
+#start-prompt, #briefing-prompt, #debrief-prompt {
+  font-size: 17px;
+  color: #ffe9bd;
+  margin: 4px 0;
+  animation: prompt-pulse 1.6s ease-in-out infinite;
+}
+
+#controls-line { font-size: 12.5px; color: #d9c096; letter-spacing: 0.04em; }
+
+@keyframes prompt-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+#briefing-screen h2, #debrief-screen h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin: 0 0 10px;
+  color: #ffe9bd;
+}
+
+#briefing-text { max-width: 560px; line-height: 1.55; font-size: 16px; margin: 0 0 12px; }
+
+#briefing-goals, #debrief-lines {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.9;
+  color: #ffd9a0;
+}
+
+#debrief-score { font-size: 22px; font-weight: 700; color: #ffe9bd; margin: 0 0 10px; }
+
+#pause-note {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(30, 16, 6, 0.82);
+  border: 1px solid rgba(255, 179, 92, 0.5);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+
+#toast {
+  position: fixed;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  border-radius: 10px;
+  background: rgba(30, 16, 6, 0.85);
+  border: 1px solid rgba(255, 200, 120, 0.65);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  color: #ffe9bd;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
