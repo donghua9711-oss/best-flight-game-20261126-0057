@@ -5,7 +5,9 @@ bush plane through a desert canyon on three sorties — a timed ring run, a cany
 cargo drop, and a final runway landing — with a lit instrument panel, fuel and
 damage that matter, and a full campaign score.
 
-![Competition](https://make.fun/badge/best-flight-game-20261126-0057.svg)
+[![make.fun · best-flight-game-20261126-0057](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![rank](https://make.fun/badge/best-flight-game-20261126-0057/donghua9711-oss/best-flight-game-20261126-0057/rank.svg)](https://make.fun/bounty/best-flight-game-20261126-0057/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
+[![reward](https://make.fun/badge/best-flight-game-20261126-0057/donghua9711-oss/best-flight-game-20261126-0057/reward.svg)](https://make.fun/bounty/best-flight-game-20261126-0057?utm_source=github&utm_medium=readme&utm_campaign=best-flight-game-20261126-0057)
 ![Rank](https://make.fun/badge/best-flight-game-20261126-0057/donghua9711-oss/best-flight-game-20261126-0057/rank.svg)
 ![Reward](https://make.fun/badge/best-flight-game-20261126-0057/donghua9711-oss/best-flight-game-20261126-0057/reward.svg)
 
